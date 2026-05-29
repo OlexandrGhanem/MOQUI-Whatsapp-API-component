@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://moqui.org/xsd/xml-screen-2.1.xsd">
+
+    <transition name="createMess">
+        <service-call name="service.create#Message" in-map="true"/>
+
+        <default-response url="." />
+    </transition>
+
+    <actions>
+        <entity-find entity-name="Myconfig.MyConfig" list="configList" >
+            <search-form-inputs/>
+        </entity-find>
+    </actions>
+
+    <widgets>
+        <form-single name="CreateMessage" transition="createMess" >
+            <field name="phoneNumberID" >
+                <default-field title="Phone Number">
+                    <text-line/>
+                </default-field>
+            </field>
+            <field name="businessID" >
+                <default-field title="Business ID">
+                    <text-line/>
+                </default-field>
+            </field>
+            <field name="tokenID" >
+                <default-field title="Access Token ID" tooltip="Search for your token via ID ">
+                    <drop-down >
+                    <entity-options key="${tokenID}" text="ID:${tokenID}" >
+                        <entity-find entity-name="Myconfig.MyConfig" list ="configList">
+                        </entity-find>
+                    </entity-options>
+                    </drop-down>
+                </default-field>
+            </field>
+            <field name="message" >
+                <default-field title="Message">
+                    <text-area rows="10" cols="15"/>
+                </default-field>
+            </field>
+
+            <field name="submitButton" >
+                <default-field title="Submit">
+                    <submit/>
+                </default-field>
+            </field>
+
+
+        </form-single>
+
+    </widgets>
+
+       
+
+</screen>

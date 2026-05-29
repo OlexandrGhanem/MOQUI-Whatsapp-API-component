@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entities xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:noNamespaceSchemaLocation="https://moqui.org/xsd/entity-definition-2.1.xsd">
+    <entity entity-name="MyConfig" package="Myconfig">
+        <field name="tokenID" type="id" is-pk="true"/>
+        <field name="accessToken" type="text-long"/>
+    </entity>
+    
+    <entity entity-name="Message" package="Myconfig">
+        <!-- access token during the api call ig??-->
+        <field name="messageID" type="id" is-pk="true"/>
+        <field name="phoneNumberID" type="id"/>
+        <field name= "businessID" type="id"/>
+        <field name="content" type="text-very-long"/>
+        <field name="success" type="text-short" />
+
+    </entity>
+
+</entities>

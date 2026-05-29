@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entity-facade-xml>
+    <moqui.basic.tenant.WikiSpace wikiSpaceId="YourNewWikiSpace" description="A custom wiki space for tutorials"/>
+    <moqui.basic.tenant.WikiSpace wikiSpaceId="AnotherWikiSpace" description="Another custom wiki space"/>
+</entity-facade-xml>
+
+

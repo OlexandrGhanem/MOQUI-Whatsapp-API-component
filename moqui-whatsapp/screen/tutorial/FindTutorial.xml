@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://moqui.org/xsd/xml-screen-2.1.xsd">
+
+
+    <parameter name="wikiSpaceId"/>
+    <parameter name="pagePath"/>
+    <parameter name="wikiPageId"/>
+
+
+
+    <transition name="createTutorial">
+        <service-call name="create#tutorial.Tutorial"/>
+        <default-response url="."/>
+    </transition>
+
+    <transition name="updateTutorial">
+        <service-call name="update#tutorial.Tutorial"/>
+        <default-response url="."/>
+    </transition>
+
+    <transition name="createFloor">
+        <service-call name="service.create#Floor"/>
+        <default-response url="."/>
+    </transition>
+
+    <transition name="updateFloor">
+        <service-call name="service.update#Floor"/>
+        <default-response url="."/>
+    </transition>
+
+    <transition name="deleteFloor">
+        <service-call name="service.delete#Floor" in-map="[floorID:floorID]"/>
+        <default-response url="."/>
+    </transition>
+
+    <transition name="createRoom">
+        <service-call name="service.create#Room"/>
+        <default-response url="."/>
+    </transition>
+
+    <transition name="updateRoom">
+        <service-call name="service.update#Room"/>
+        <default-response url="."/>
+    </transition>
+
+    <transition name="deleteRoom">
+        <service-call name="service.delete#Room" in-map="[roomID:roomID]"/>
+        <default-response url="."/>
+    </transition>
+
+    <transition name="createEquipment">
+        <service-call name="service.create#Equipment"/>
+        <default-response url="."/>
+    </transition>
+
+    <transition name="updateEquipment">
+        <service-call name="service.update#Equipment"/>
+        <default-response url="."/>
+    </transition>
+
+    <transition name="deleteEquipment">
+        <service-call name="service.delete#Equipment" in-map="[equipmentID:equipmentID]"/>
+        <default-response url="."/>
+    </transition>
+
+    <transition name="createLocation">
+        <service-call name="service.create#Location"/>
+        <default-response url="."/>
+    </transition>
+
+    <transition name="updateLocation">
+        <service-call name="service.update#Location"/>
+        <default-response url="."/>
+    </transition>
+
+    <transition name="deleteLocation">
+        <service-call name="service.delete#Location" in-map="[locationID:locationID]"/>
+        <default-response url="."/>
+    </transition>
+
+    <transition name="uploadAttachment">
+        <service-call name="service.upload#WikiPageAttachment"/>
+        <default-response url="."/>
+    </transition>
+
+    <transition name="showFloorList">
+        <actions>
+            <entity-find entity-name="tutorial.Floor" list="tutList"/>
+        </actions>
+        <default-response url="."/>
+    </transition>
+
+    <actions>
+        <entity-find entity-name="tutorial.Tutorial" list="tutList">
+            <search-form-inputs/>
+        </entity-find>
+
+        <entity-find entity-name="tutorial.Floor" list="floorList">
+            <search-form-inputs/>  <!-- Add this line -->
+        </entity-find>
+        <entity-find entity-name="tutorial.Room" list="roomList">
+            <search-form-inputs/>  <!-- Add this line -->
+        </entity-find>
+        <entity-find entity-name="tutorial.Location" list="locationList">
+            <search-form-inputs/>  <!-- Add this line -->
+        </entity-find>
+        <entity-find entity-name="tutorial.Equipment" list="equipmentList">
+            <search-form-inputs/>  <!-- Add this line -->
+        </entity-find>
+
+    </actions>
+
+
+    <widgets>
+
+        <container-dialog id="TutorialMenu" button-text="Tutorial Actions">
+            <container-dialog id="CreateTutorialDialog" button-text="Create Tutorial">
+                <form-single name="CreateTutorial" transition="createTutorial">
+                    <auto-fields-entity entity-name="tutorial.Tutorial" field-type="edit"/>
+                    <field name="submitButton"><default-field title="Create"><submit/></default-field></field>
+                </form-single>
+            </container-dialog>
+            <container-dialog id="UpdateTutorialDialog" button-text="Update Tutorial">
+                <form-single name="UpdateTutorial" transition="updateTutorial">
+                    <auto-fields-entity entity-name="tutorial.Tutorial" field-type="edit"/>
+                    <field name="confirmButton">
+                        <default-field title="Confirm">
+                          <submit/>
+                        </default-field>
+                    </field>
+                </form-single>
+            </container-dialog>
+        </container-dialog>
+        <container-dialog id="FloorMenu" button-text="Floor Actions">
+            <container-dialog id="CreateFloorDialog" button-text="Create Floor">
+                <form-single name="CreateFloor" transition="createFloor">
+                    <auto-fields-entity entity-name="tutorial.Floor" field-type="edit"/>
+                    <field name="submitButton"><default-field title ="Create"> <submit/></default-field> </field>
+                </form-single>
+            </container-dialog>
+            <container-dialog id="UpdateFloorDialog" button-text="Update Floor">
+                <form-single name="UpdateFloor" transition="updateFloor">
+                    <auto-fields-entity entity-name="tutorial.Floor" field-type="edit"/>
+                    <field name="confirmButton">
+                        <default-field title="Confirm">
+                            <submit/>
+                        </default-field>
+                    </field>
+                </form-single>
+            </container-dialog>
+            <container-dialog id="DeleteFloorDialog" button-text="Delete Floor">
+                <form-single name="DeleteFloor" transition="deleteFloor" focus-field="floorID">
+                    <auto-fields-entity entity-name="tutorial.Floor" field-type="edit" include="pk"/>
+                    <field name="submitButton">
+                        <default-field title="Delete">
+                            <submit/>
+                        </default-field>
+                    </field>
+                </form-single>
+            </container-dialog>
+        </container-dialog>
+
+
+        <container-dialog id="RoomMenu" button-text="Room Actions">
+            <container-dialog id="CreateRoomDialog" button-text="Create Room">
+                <form-single name="CreateRoom" transition="createRoom">
+                    <auto-fields-entity entity-name="tutorial.Room" field-type="edit"/>
+                    <field name="submitButton"><default-field title ="Create"> <submit/></default-field> </field>
+                </form-single>
+            </container-dialog>
+            <container-dialog id="UpdateRoomDialog" button-text="Update Room">
+                <form-single name="UpdateRoom" transition="updateRoom">
+                    <auto-fields-entity entity-name="tutorial.Room" field-type="edit"/>
+                    <field name="confirmButton">
+                        <default-field title="Confirm">
+                            <submit/>
+                        </default-field>
+                    </field>
+                </form-single>
+            </container-dialog>
+            <container-dialog id="DeleteRoomDialog" button-text="Delete Room">
+                <form-single name="DeleteRoom" transition="deleteRoom" focus-field="roomID">
+                    <auto-fields-entity entity-name="tutorial.Room" field-type="edit" include="pk"/>
+                    <field name="submitButton">
+                        <default-field title="Delete">
+                            <submit/>
+                        </default-field>
+                    </field>
+                </form-single>
+            </container-dialog>
+        </container-dialog>
+
+        <container-dialog id="EquipmentMenu" button-text="Equipment Actions">
+            <container-dialog id="CreateEquipmentDialog" button-text="Create Equipment">
+                <form-single name="CreateEquipment" transition="createEquipment">
+                    <auto-fields-entity entity-name="tutorial.Equipment" field-type="edit"/>
+                    <field name="submitButton"><default-field title ="Create"> <submit/></default-field> </field>
+                </form-single>
+            </container-dialog>
+            <container-dialog id="UpdateEquipmentDialog" button-text="Update Equipment">
+                <form-single name="UpdateEquipment" transition="updateEquipment">
+                    <auto-fields-entity entity-name="tutorial.Equipment" field-type="edit"/>
+                    <field name="confirmButton">
+                        <default-field title="Confirm">
+                            <submit/>
+                        </default-field>
+                    </field>
+                </form-single>
+            </container-dialog>
+            <container-dialog id="DeleteEquipmentDialog" button-text="Delete Equipment">
+                <form-single name="DeleteEquipment" transition="deleteEquipment" focus-field="equipmentID">
+                    <auto-fields-entity entity-name="tutorial.Equipment" field-type="edit" include="pk"/>
+                    <field name="submitButton">
+                        <default-field title="Delete">
+                            <submit/>
+                        </default-field>
+                    </field>
+                </form-single>
+            </container-dialog>
+        </container-dialog>
+        
+        <container-dialog id="LocationMenu" button-text="Location Actions">
+            <container-dialog id="CreateLocationDialog" button-text="Create Location">
+                <form-single name="CreateLocation" transition="createLocation">
+                    <auto-fields-entity entity-name="tutorial.Location" field-type="edit"/>
+                    <field name="submitButton">
+                        <default-field title ="Create">
+                            <submit/>
+                        </default-field>
+                    </field>
+                </form-single>
+            </container-dialog>
+            <container-dialog id="UpdateLocationDialog" button-text="Update Location">
+                <form-single name="UpdateLocation" transition="updateLocation">
+                    <auto-fields-entity entity-name="tutorial.Location" field-type="edit"/>
+                    <field name="confirmButton">
+                        <default-field title="Confirm">
+                            <submit/>
+                        </default-field>
+                    </field>
+                </form-single>
+            </container-dialog>
+            <container-dialog id="DeleteLocationDialog" button-text="Delete Location">
+                <form-single name="DeleteLocation" transition="deleteLocation" focus-field="locationID">
+                    <auto-fields-entity entity-name="tutorial.Location" field-type="edit" include="pk"/>
+                    <field name="submitButton">
+                        <default-field title="Delete">
+                            <submit/>
+                        </default-field>
+                    </field>
+                </form-single>
+
+            </container-dialog>
+        </container-dialog>
+
+
+        <form-list name="ListFloor" list="floorList" header-dialog="true" skip-form="true"  >
+            <auto-fields-entity entity-name="tutorial.Floor" field-type="find-display"/>
+        </form-list>
+        <form-list name="ListRoom" list="roomList" header-dialog="true" skip-form="true"  >
+            <auto-fields-entity entity-name="tutorial.Room" field-type="find-display"/>
+        </form-list>
+        <form-list name="ListEquipment" list="equipmentList" header-dialog="true" skip-form="true"  >
+            <auto-fields-entity entity-name="tutorial.Equipment" field-type="find-display"/>
+        </form-list>
+        <form-list name="ListLocation" list="locationList" header-dialog="true" skip-form="true"  >
+            <auto-fields-entity entity-name="tutorial.Location" field-type="find-display"/>
+        </form-list>
+
+
+
+
+        <container-dialog id="uploadFileDialogue" button-text="Upload File">
+            <form-single name="Upload" transition="uploadAttachment">
+
+                <field name="pagePath">
+                    <default-field>
+                        <hidden/>
+                    </default-field>
+                </field>
+                <field name="wikiSpaceId">
+                    <default-field>
+                        <hidden/>
+                    </default-field>
+                </field>
+                <field name="attachmentFile" >
+                    <default-field>
+                        <file/>
+                    </default-field>
+                </field>
+                <field name="submitButton">
+                    <default-field>
+                        <submit text="Submit"/>
+                    </default-field>
+                </field>
+
+            </form-single>
+        </container-dialog>
+<!--
+        <container-row>
+            <row-col lg="4">
+                <label text="test 1"/>
+            </row-col>
+            <row-col lg="6">
+                <label text="test 2"/>
+            </row-col>
+            <row-col lg="6">
+                <label text="test 2"/>
+            </row-col>
+        </container-row>
+-->
+
+    </widgets>
+
+    </screen>
+

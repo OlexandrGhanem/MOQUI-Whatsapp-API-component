@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<moqui-conf xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:noNamespaceSchemaLocation="https://moqui.org/xsd/moqui-conf-2.1.xsd">
+    <screen-facade>
+        <screen location="component://webroot/screen/webroot.xml">
+            <subscreens-item name="webhook" menu-title="webhook" menu-index="99"
+                             location="component://moqui-whatsapp/screen/webhook.xml"/>
+        </screen>
+        <screen location="component://webroot/screen/webroot/apps.xml">
+            <subscreens-item name="tutorial" menu-title="Tutorial" menu-index="99"
+                             location="component://moqui-whatsapp/screen/tutorial.xml"/>
+            <subscreens-item name="ConfigEnter" menu-title="Configuration" menu-index="99"
+                             location="component://moqui-whatsapp/screen/configEnter.xml"/>
+            <subscreens-item name="messageSendScreen" menu-title="Message" menu-index="99"
+                             location="component://moqui-whatsapp/screen/messageSendScreen.xml"/>
+
+        </screen>
+    </screen-facade>
+</moqui-conf>

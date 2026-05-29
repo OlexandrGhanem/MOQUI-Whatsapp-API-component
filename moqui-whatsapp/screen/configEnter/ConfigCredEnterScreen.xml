@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://moqui.org/xsd/xml-screen-2.1.xsd">
+
+    <transition name="CreateConfig">
+        <service-call name="service.create#MyConfig"/>
+        <default-response url="."/>
+    </transition>
+    <transition name="DeleteConfig">
+        <service-call name="service.delete#MyConfig"/>
+        <default-response url="."/>
+    </transition>
+
+    <actions>
+        <entity-find entity-name="Myconfig.MyConfig" list="configList">
+            <search-form-inputs/>
+        </entity-find>
+    </actions>
+
+    <widgets>
+        <container-dialog id="EnterConfig" button-text="Enter Configuration Details">
+            <form-single name="EnterConfigCred" transition="CreateConfig">
+                <auto-fields-entity entity-name="Myconfig.MyConfig" field-type="edit" include="nonpk" />
+                <field name="submitButton">
+                    <default-field title="Submit">
+                        <submit/>
+                    </default-field>
+                </field>
+            </form-single>
+        </container-dialog>
+        <container-dialog id="DeleteConfig" button-text="Delete Configuration Details">
+            <form-single name="DeleteConfigCred" transition="DeleteConfig">
+                <auto-fields-entity entity-name="Myconfig.MyConfig" field-type="edit" include="pk"/>
+                <field name="submitButton">
+                    <default-field title="Submit">
+                        <submit/>
+                    </default-field>
+                </field>
+            </form-single>
+        </container-dialog>
+
+        <form-list name="ConfigList" list="configList" header-dialog="true" skip-end="true" paginate="true">
+            <auto-fields-entity entity-name="Myconfig.MyConfig" field-type="display"  />
+        </form-list>
+    </widgets>
+
+</screen>

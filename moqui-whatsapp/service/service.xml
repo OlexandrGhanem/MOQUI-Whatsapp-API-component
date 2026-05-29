@@ -1,0 +1,144 @@
+<services xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/service-definition-3.xsd">
+    <service  verb="upload" noun="WikiPageAttachment" >
+        <in-parameters>
+<!--            <parameter name="wikiSpaceId" type="String" required="true"/>-->
+<!--            <parameter name="pagePath" type="String" required="true"/>-->
+            <parameter name="attachmentFile" type="org.apache.commons.fileupload.FileItem" required="true"/>
+        </in-parameters>
+<!--        <actions>-->
+<!--            <if condition="attachmentFile == null">-->
+<!--                <return message="No attachment uploaded"/>-->
+<!--            </if>-->
+<!--            <set field="filename" from="attachmentFile.getName()"/>-->
+<!--&lt;!&ndash;            <service-call name="org.moqui.impl.WikiServices.get#WikiPageAttachment" in-map="context" out-map="context"/>&ndash;&gt;-->
+<!--            <script><![CDATA[-->
+<!--                org.moqui.context.ExecutionContext ec = context.ec-->
+<!--                org.apache.commons.fileupload.FileItem attachmentFile = context.attachmentFile-->
+<!--                ec.logger.info("Uploading file ${filename} for page path ${pagePath} in space")-->
+
+<!--                InputStream fileStream = attachmentFile.getInputStream()-->
+<!--                attachmentReference.putStream(fileStream)-->
+<!--                fileStream.close()-->
+<!--            ]]></script>-->
+<!--        </actions>-->
+        <actions>
+
+            <set field="filename" from="attachmentFile.getName()"/>
+
+            <set field="contentLocation" value="C:/Users/user/test/${filename}"/>
+
+            <set field="docRr" from="ec.resource.getLocationReference(contentLocation)"/>
+            <script><![CDATA[
+                java.io.InputStream fileStream = attachmentFile.getInputStream()
+                println(fileStream.getText())
+                try { docRr.putStream(fileStream) } finally { fileStream.close() }
+                ]]></script>
+        </actions>
+    </service>
+    <service verb="create" noun="Floor" type="java" location="com.tutorial.EntityServices" method="createFloor">
+    <in-parameters>
+        <auto-parameters entity-name="tutorial.Floor"/>
+    </in-parameters>
+        <out-parameters/>
+    </service>
+    <service verb="delete" noun="Floor" type="java" location="com.tutorial.EntityServices" method="deleteFloor">
+        <in-parameters>
+            <auto-parameters entity-name="tutorial.Floor" include="pk"/>
+        </in-parameters>
+        <out-parameters/>
+    </service>
+    <service verb="update" noun="Floor" type="java" location="com.tutorial.EntityServices" method="updateFloor">
+        <in-parameters>
+            <auto-parameters entity-name="tutorial.Floor"/>
+        </in-parameters>
+        <out-parameters/>
+    </service>
+
+    <service verb="create" noun="Room" type="java" location="com.tutorial.EntityServices" method="createRoom">
+        <in-parameters>
+            <auto-parameters entity-name="tutorial.Room"/>
+        </in-parameters>
+        <out-parameters/>
+    </service>
+    <service verb="delete" noun="Room" type="java" location="com.tutorial.EntityServices" method="deleteRoom">
+        <in-parameters>
+            <auto-parameters entity-name="tutorial.Room" include="pk"/>
+        </in-parameters>
+        <out-parameters/>
+    </service>
+    <service verb="update" noun="Room" type="java" location="com.tutorial.EntityServices" method="updateRoom">
+        <in-parameters>
+            <auto-parameters entity-name="tutorial.Room"/>
+        </in-parameters>
+        <out-parameters/>
+    </service>
+    <service verb="create" noun="Location" type="java" location="com.tutorial.EntityServices" method="createLocation">
+        <in-parameters>
+            <auto-parameters entity-name="tutorial.Location"/>
+        </in-parameters>
+        <out-parameters/>
+    </service>
+
+    <service verb="delete" noun="Location" type="java" location="com.tutorial.EntityServices" method="deleteLocation">
+        <in-parameters>
+            <auto-parameters entity-name="tutorial.Location" include="pk"/>
+        </in-parameters>
+        <out-parameters/>
+    </service>
+
+    <service verb="update" noun="Location" type="java" location="com.tutorial.EntityServices" method="updateLocation">
+        <in-parameters>
+            <auto-parameters entity-name="tutorial.Location"/>
+        </in-parameters>
+        <out-parameters/>
+    </service>
+    <service verb="create" noun="Equipment" type="java" location="com.tutorial.EntityServices" method="createEquipment">
+        <in-parameters>
+            <auto-parameters entity-name="tutorial.Equipment"/>
+        </in-parameters>
+        <out-parameters/>
+    </service>
+
+    <service verb="delete" noun="Equipment" type="java" location="com.tutorial.EntityServices" method="deleteEquipment">
+        <in-parameters>
+            <auto-parameters entity-name="tutorial.Equipment" include="pk"/>
+        </in-parameters>
+        <out-parameters/>
+    </service>
+
+    <service verb="update" noun="Equipment" type="java" location="com.tutorial.EntityServices" method="updateEquipment">
+        <in-parameters>
+            <auto-parameters entity-name="tutorial.Equipment"/>
+        </in-parameters>
+        <out-parameters/>
+    </service>
+
+    <service verb="create" noun="MyConfig" type="java" location="com.ConfigCred.ConfigServices" method="createConfig">
+        <in-parameters>
+            <auto-parameters entity-name="Myconfig.MyConfig"/>
+        </in-parameters>
+        <out-parameters/>
+    </service>
+
+    <service verb="delete" noun="MyConfig" type="java" location="com.ConfigCred.ConfigServices" method="deleteConfig">
+        <in-parameters>
+            <auto-parameters entity-name="Myconfig.MyConfig"/>
+        </in-parameters>
+        <out-parameters/>
+    </service>
+
+    <service verb="create" noun="Message" type="java" location="com.Message.MessageServices" method="CreateMessage">
+        <in-parameters>
+            <parameter name="phoneNumberID" entity-name="Myconfig.Message" field-name="phoneNumberID"/>
+            <parameter name="businessID" entity-name="Myconfig.Message" field-name="businessID"/>
+            <parameter name="tokenID" entity-name="Myconfig.MyConfig" field-name="tokenID"/>
+            <parameter name="message" entity-name="Myconfig.Message" field-name="content"/>
+         </in-parameters>
+        <out-parameters/>
+
+    </service>
+
+
+
+</services>
+

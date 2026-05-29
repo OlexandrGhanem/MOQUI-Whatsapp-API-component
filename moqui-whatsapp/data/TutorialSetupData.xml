@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entity-facade-xml type="seed-initial">
+    <moqui.security.ArtifactGroup artifactGroupId="TUT_APP"
+                                  description="Tutorial App (via root screen)"/>
+    <moqui.security.ArtifactGroupMember artifactGroupId="TUT_APP"
+                                        artifactName="component://moqui-whatsapp/screen/tutorial.xml"
+                                        artifactTypeEnumId="AT_XML_SCREEN" inheritAuthz="Y"/>
+    <moqui.security.ArtifactAuthz artifactAuthzId="TUT_ALL"
+                                  userGroupId="ALL_USERS" artifactGroupId="TUT_APP"
+                                  authzTypeEnumId="AUTHZT_ALWAYS" authzActionEnumId="AUTHZA_ALL"/>
+
+    <moqui.security.ArtifactGroup artifactGroupId="CON_APP"/>
+    <moqui.security.ArtifactGroupMember artifactGroupId="CON_APP"
+                                        artifactName="component://moqui-whatsapp/screen/configEnter.xml"
+                                        artifactTypeEnumId="AT_XML_SCREEN" inheritAuthz="Y"/>
+    <moqui.security.ArtifactAuthz  artifactAuthzId="CON_APP"
+                                   userGroupId="ALL_USERS" artifactGroupId="CON_APP"
+                                   authzTypeEnumId="AUTHZT_ALWAYS" authzActionEnumId="AUTHZA_ALL"/>
+
+    <moqui.security.ArtifactGroup artifactGroupId="MES_APP"/>
+    <moqui.security.ArtifactGroupMember artifactGroupId="MES_APP"
+                                        artifactName="component://moqui-whatsapp/screen/messageSendScreen.xml"
+                                        artifactTypeEnumId="AT_XML_SCREEN" inheritAuthz="Y"/>
+    <moqui.security.ArtifactAuthz artifactAuthzId="MES_APP"
+                                  userGroupId="ALL_USERS" artifactGroupId="MES_APP"
+                                  authzTypeEnumId="AUTHZT_ALWAYS" authzActionEnumId="AUTHZA_ALL"/>
+
+
+
+</entity-facade-xml>

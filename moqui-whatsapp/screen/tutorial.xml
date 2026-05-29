@@ -1,0 +1,11 @@
+<screen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://moqui.org/xsd/xml-screen-2.1.xsd">
+    <subscreens default-item="FindTutorial"/>
+    <widgets>
+<!--        <label type="h1" text="Hello world!"/>-->
+<!--        <render-mode>-->
+<!--            <text type="html,vuet,qvt" location="component://tutorial/screen/tutorial/hello.html"/>-->
+<!--        </render-mode>-->
+        <subscreens-active/>
+    </widgets>
+</screen>

@@ -1,0 +1,17 @@
+<screen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://moqui.org/xsd/xml-screen-2.1.xsd" require-authentication="anonymous-all">
+
+    <transition name="notification" method="post" require-session-token="false">
+        <actions>
+            <log message="${ec.web.getRequestParameters()}"/>
+            <log message="${ec.getWeb().getRequest().getHeader('X-Hub-Signature-256')}"/>
+            <script>
+                ec.getWeb().getResponse().setHeader("test", "1234")
+                ec.getWeb().getResponse().setStatus(500)
+            </script>
+        </actions>
+        <default-response type="none"/>
+    </transition>
+    <widgets>
+    </widgets>
+</screen>

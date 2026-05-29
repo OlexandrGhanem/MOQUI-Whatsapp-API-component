@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entities xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:noNamespaceSchemaLocation="https://moqui.org/xsd/entity-definition-2.1.xsd">
+    <entity entity-name="Tutorial" package="tutorial">
+        <field name="tutorialId" type="id" is-pk="true"/>
+        <field name="description" type="text-medium"/>
+    </entity>
+
+    <entity entity-name="Floor" package="tutorial">
+        <field name="floorID" type="id" is-pk="true"/>
+        <field name="floorSection" type="text-short"/>
+        <field name="floorName" type="text-short"/>
+    </entity>
+
+    <entity entity-name="Room" package="tutorial">
+        <field name="roomID" type="id" is-pk="true"/>
+        <field name="roomType" type="text-medium"/>
+        <field name="floorID" type="id" not-null="true"/>
+
+        <relationship type="one" related="Floor">
+            <key-map field-name="floorID" related="floorID"/>
+        </relationship>
+    </entity>
+
+    <entity entity-name="Location" package="tutorial">
+        <field name="locationID" type="id" is-pk="true"/>
+        <field name="locationName" type="text-medium"/>
+        <field name="roomID" type="id"/>
+
+        <relationship type="many" related="Room">
+            <key-map field-name="roomId" related="roomID"/>
+        </relationship>
+    </entity>
+
+    <entity entity-name="Equipment" package="tutorial">
+        <field name="equipmentID" type="id" is-pk="true"/>
+        <field name="equipmentName" type="text-short"/>
+        <field name="locationID" type="id"/>
+
+        <relationship type="one" related="Location">
+            <key-map field-name="locationID" related="locationID"/>
+        </relationship>
+    </entity>
+</entities>
+
